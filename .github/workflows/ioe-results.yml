@@ -2,7 +2,7 @@ name: IOE result monitor
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "3,8,13,18,23,28,33,38,43,48,53,58 * * * *"
   workflow_dispatch:
     inputs:
       notice_url:

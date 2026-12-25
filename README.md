@@ -1,6 +1,6 @@
 # IOE Result Monitor
 
-Checks the first two pages of the IOE BE results notices every 15 minutes,
+Checks the first two pages of the IOE BE results notices every 5 minutes,
 alerts a Telegram chat about new notices, and OCR-checks every PDF linked by
 each new notice for two roll numbers. OCR notifications are not a pass/fail
 determination; manually verify all results against the official PDF.
@@ -23,7 +23,8 @@ determination; manually verify all results against the official PDF.
    and sends a Telegram setup test; subsequent runs alert on new IDs and check
    their PDFs.
 
-Scheduled runs occur at minutes 7, 22, 37, and 52 UTC. The daily
+Scheduled runs are offset from the top of the hour and occur every 5 minutes
+in UTC. The daily
 "still running" notification is sent on the first run after 8 AM Nepal time.
 After END_DATE, the workflow may continue to start, but the monitor will not
 fetch or check notices.
