@@ -1,13 +1,26 @@
 {
-  "version": 1,
-  "initialized": false,
-  "seen_notice_ids": [],
+  "initialized": true,
   "notices": {},
   "runs": {
     "consecutive_failures": 0,
+    "last_alive_date": "2026-12-25",
     "last_error_alert_at": null,
-    "last_alive_date": null,
     "stopped_notified": false,
-    "test_sent": false
-  }
+    "test_sent": true
+  },
+  "seen_notice_ids": [
+    "15159",
+    "15160",
+    "15955",
+    "15978",
+    "16045",
+    "16046",
+    "16051",
+    "16052",
+    "16301",
+    "16575",
+    "16760",
+    "16783"
+  ],
+  "version": 1
 }
