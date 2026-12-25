@@ -1,0 +1,76 @@
+name: IOE result monitor
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      notice_url:
+        description: "IOE notice URL for a no-state-change OCR test"
+        required: true
+        type: string
+      test_roll:
+        description: "Test roll (not saved to repository state)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ioe-result-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Check out repository
+        id: checkout
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin refs/heads/main
+          git checkout -B main FETCH_HEAD
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system OCR engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes tesseract-ocr
+
+      - name: Install Python dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Run unit tests
+        run: python -m pytest -q
+
+      - name: Check notices and PDFs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ROLL_BACK: ${{ secrets.ROLL_BACK }}
+          ROLL_REGULAR: ${{ secrets.ROLL_REGULAR }}
+          END_DATE: ${{ vars.END_DATE }}
+          MANUAL_NOTICE_URL: ${{ inputs.notice_url }}
+          MANUAL_TEST_ROLL: ${{ inputs.test_roll }}
+        run: python monitor.py
+
+      - name: Commit state
+        if: always() && github.event_name == 'schedule' && steps.checkout.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update IOE result monitor state"
+            auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin main
+          fi

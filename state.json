@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "initialized": false,
+  "seen_notice_ids": [],
+  "notices": {},
+  "runs": {
+    "consecutive_failures": 0,
+    "last_error_alert_at": null,
+    "last_alive_date": null,
+    "stopped_notified": false,
+    "test_sent": false
+  }
+}
