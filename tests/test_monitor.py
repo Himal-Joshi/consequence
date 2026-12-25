@@ -21,6 +21,7 @@ from monitor import (
     parse_notice_list,
     save_state,
     title_matches_target,
+    validate_notice_url,
 )
 
 
@@ -76,6 +77,15 @@ def test_parse_notice_detail_keeps_only_portal_pdf_links():
     assert title.startswith("Result BE/BAR:")
     assert published == "2026-12-22"
     assert pdfs == ["https://portal.tu.edu.np/downloads/result.pdf"]
+
+
+def test_manual_notice_url_requires_a_notice_detail_page():
+    url = "https://exam.ioe.tu.edu.np/notices/16783"
+    assert validate_notice_url(url) == url
+    with pytest.raises(MonitorError, match="detail page"):
+        validate_notice_url(
+            "https://exam.ioe.tu.edu.np/notices?title=BE&notice_type=930"
+        )
 
 
 def test_title_matching_requires_year_part_and_relevant_computer_branch():

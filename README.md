@@ -31,10 +31,12 @@ fetch or check notices.
 ## Manual OCR test
 
 Use **Actions → IOE result monitor → Run workflow** and provide both `notice_url`
-and `test_roll`. It downloads and OCR-checks every PDF on that notice, sends
-test findings to Telegram, and does not read or modify `state.json`. Inputs and
-workflow runs may be visible to repository readers; do not enter a real target
-roll in a public repository's manual-run input.
+and `test_roll`. `notice_url` must be a single notice detail page such as
+`https://exam.ioe.tu.edu.np/notices/16783`, not the notices list URL. It
+downloads and OCR-checks every PDF on that notice, sends test findings to
+Telegram, and does not read or modify `state.json`. Inputs and workflow runs may
+be visible to repository readers; do not enter a real target roll in a public
+repository's manual-run input.
 
 ## Running locally
 

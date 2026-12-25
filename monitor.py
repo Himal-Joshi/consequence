@@ -688,7 +688,10 @@ def validate_notice_url(value: str) -> str:
         or parsed.hostname != NOTICE_HOST
         or not re.fullmatch(r"/notices/\d+/?", parsed.path)
     ):
-        raise MonitorError("manual notice URL must be an HTTPS IOE notice URL")
+        raise MonitorError(
+            "manual notice URL must be a detail page like "
+            "https://exam.ioe.tu.edu.np/notices/16783, not the notices list page"
+        )
     return value
 
 
@@ -800,6 +803,9 @@ def main() -> int:
         try:
             run_manual_test(session, telegram, manual_url, manual_roll)
             return 0
+        except MonitorError as exc:
+            logger.error("Manual OCR failed: %s", exc)
+            return 1
         except Exception as exc:
             logger.error("Manual OCR failed (%s).", type(exc).__name__)
             return 1

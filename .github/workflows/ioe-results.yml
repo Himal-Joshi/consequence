@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       notice_url:
-        description: "IOE notice URL for a no-state-change OCR test"
+        description: "Single notice detail URL, e.g. https://exam.ioe.tu.edu.np/notices/16783 (not the list page)"
         required: true
         type: string
       test_roll:
