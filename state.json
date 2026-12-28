@@ -1,6 +1,30 @@
 {
   "initialized": true,
-  "notices": {},
+  "notices": {
+    "16861": {
+      "alert_sent": true,
+      "pdf_checks": {
+        "https://portal.tu.edu.np/downloads/ResultReport26_2026_12_28_17_24_22.pdf": {
+          "completed": true,
+          "roll_checks": {
+            "back": {
+              "sent": [
+                "not_found"
+              ]
+            },
+            "regular": {
+              "sent": [
+                "not_found"
+              ]
+            }
+          }
+        }
+      },
+      "published": "2026-12-28",
+      "title": "Result BE/BAR: AERO, AGRI, ARCH, AUTO, CHEM, INDU, MECH II/II 2083 Bhadra",
+      "url": "https://exam.ioe.tu.edu.np/notices/16861"
+    }
+  },
   "runs": {
     "consecutive_failures": 0,
     "last_alive_date": "2026-12-28",
@@ -20,7 +44,8 @@
     "16301",
     "16575",
     "16760",
-    "16783"
+    "16783",
+    "16861"
   ],
   "version": 1
 }
